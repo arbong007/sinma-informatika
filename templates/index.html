@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Akses Mahasiswa{% endblock %}{% block content %}
+<div class="row justify-content-center py-lg-5"><div class="col-lg-6">
+<div class="hero p-4 p-md-5 mb-4"><div class="text-uppercase small opacity-75 mb-2">Portal Akademik</div><h1 class="fw-bold">Informasi Nilai Mahasiswa</h1><p class="mb-0 opacity-75">Akses hasil studi secara aman menggunakan kode verifikasi yang dikirim ke email terdaftar.</p></div>
+<div class="card p-4 p-md-5"><h4 class="fw-bold mb-1">Verifikasi identitas</h4><p class="text-secondary">Masukkan NIM dan email yang telah terdaftar di program studi.</p>
+<form method="post" action="{{url_for('request_otp')}}"><input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+<div class="mb-3"><label class="form-label">Nomor Induk Mahasiswa (NIM)</label><input class="form-control" name="nim" required maxlength="30" placeholder="Masukkan NIM"></div>
+<div class="mb-4"><label class="form-label">Email terdaftar</label><input class="form-control" type="email" name="email" required maxlength="180" placeholder="nama@domain.ac.id"></div>
+<button class="btn btn-primary btn-lg w-100">Kirim Kode Verifikasi</button></form>
+<div class="small text-secondary mt-3">Kode OTP berlaku 5 menit, hanya dapat digunakan satu kali, dan tidak boleh dibagikan.</div></div></div></div>{% endblock %}
